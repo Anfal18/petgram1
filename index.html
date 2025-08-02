@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetChat - Connect with Furry Friends</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero-header">
+        <nav>
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <span>PetGram</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="register.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </nav>
+        
+        <div class="hero-content">
+            <h1>Where Pets Connect & Make Friends</h1>
+            <p>The first social network designed specifically for pets to chat, share photos, and make new furry friends.</p>
+            <div class="hero-buttons">
+                <a href="register.html" class="btn btn-primary btn-large">Get Started</a>
+                <a href="#how-it-works" class="btn btn-outline btn-large">How It Works</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="features" class="features-section">
+        <h2>Awesome Features</h2>
+        <div class="features-grid">
+            <div class="feature-card" onclick="window.location='chat.html'">
+                <i class="fas fa-comment-dots"></i>
+                <h3 >Pet-to-Pet Chat</h3>
+                <p>Real-time messaging translated to barks, meows, and chirps.</p>
+            </div>
+            <div class="feature-card" onclick="window.location='photo.html'">
+                <i class="fas fa-camera"></i>
+                <h3>Photo Sharing</h3>
+                <p>Share your cutest moments with other pets.</p>
+            </div>
+            <div class="feature-card" onclick="window.location='date.html'">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Playdate Finder</h3>
+                <p>Find other pets in your area for playdates.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <h2>About PetGram</h2>
+            <p>PetChat was founded in 2023 by a group of animal lovers who wanted to create a safe, fun space for pets to socialize online. Our advanced translation algorithms convert pet communications into human-readable messages and vice versa.</p>
+            <p>Join over 1 million pets already making friends on PetGram!</p>
+        </div>
+        <div class="about-image">
+            <img src="pet_together.webp" alt="Pets together">
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-paw"></i>
+                <span>PetGram</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+                <a href="#">FAQ</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 PetGram. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Friends | PetGram</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container friends-page">
+        <!-- Sidebar (same as dashboard) -->
+        <div class="sidebar">
+            <!-- ... same sidebar content as dashboard ... -->
+        </div>
+        
+        <!-- Friends Content -->
+        <div class="friends-content">
+            <div class="friends-header">
+                <h1>My Friends</h1>
+                <div class="search-friends">
+                    <input type="text" placeholder="Search friends...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            
+            <div class="friends-tabs">
+                <button class="tab-btn active">All Friends (24)</button>
+                <button class="tab-btn">Online (8)</button>
+                <button class="tab-btn">Pending (3)</button>
+                <button class="tab-btn">Blocked</button>
+            </div>
+            
+            <div class="friends-list">
+                <div class="friend-card">
+                    <img src="https://placedog.net/100/100?random=1" alt="Max">
+                    <div class="friend-info">
+                        <h3>Max</h3>
+                        <p>Golden Retriever</p>
+                        <div class="status online">Online</div>
+                    </div>
+                    <div class="friend-actions">
+                        <button class="btn-icon"><i class="fas fa-comment"></i></button>
+                        <button class="btn-icon"><i class="fas fa-ellipsis-v"></i></button>
+                    </div>
+                </div>
+                
+                <div class="friend-card">
+                    <img src="https://placekitten.com/100/100?random=1" alt="Luna">
+                    <div class="friend-info">
+                        <h3>Luna</h3>
+                        <p>Siamese Cat</p>
+                        <div class="status online">Online</div>
+                    </div>
+                    <div class="friend-actions">
+                        <button class="btn-icon"><i class="fas fa-comment"></i></button>
+                        <button class="btn-icon"><i class="fas fa-ellipsis-v"></i></button>
+                    </div>
+                </div>
+                
+                <div class="friend-card">
+                    <img src="https://placedog.net/100/100?random=2" alt="Rocky">
+                    <div class="friend-info">
+                        <h3>Rocky</h3>
+                        <p>Bulldog</p>
+                        <div class="status away">Away</div>
+                    </div>
+                    <div class="friend-actions">
+                        <button class="btn-icon"><i class="fas fa-comment"></i></button>
+                        <button class="btn-icon"><i class="fas fa-ellipsis-v"></i></button>
+                    </div>
+                </div>
+                
+                <div class="friend-card">
+                    <img src="https://placekitten.com/100/100?random=2" alt="Oliver">
+                    <div class="friend-info">
+                        <h3>Oliver</h3>
+                        <p>Tabby Cat</p>
+                        <div class="status offline">Offline</div>
+                    </div>
+                    <div class="friend-actions">
+                        <button class="btn-icon"><i class="fas fa-comment"></i></button>
+                        <button class="btn-icon"><i class="fas fa-ellipsis-v"></i></button>
+                    </div>
+                </div>
+                
+                <div class="friend-card">
+                    <img src="https://placedog.net/100/100?random=3" alt="Bella">
+                    <div class="friend-info">
+                        <h3>Bella</h3>
+                        <p>Labrador</p>
+                        <div class="status online">Online</div>
+                    </div>
+                    <div class="friend-actions">
+                        <button class="btn-icon"><i class="fas fa-comment"></i></button>
+                        <button class="btn-icon"><i class="fas fa-ellipsis-v"></i></button>
+                    </div>
+                </div>
+                
+                <div class="friend-card">
+                    <img src="https://placedog.net/100/100?random=4" alt="Charlie">
+                    <div class="friend-info">
+                        <h3>Charlie</h3>
+                        <p>Beagle</p>
+                        <div class="status offline">Offline</div>
+                    </div>
+                    <div class="friend-actions">
+                        <button class="btn-icon"><i class="fas fa-comment"></i></button>
+                        <button class="btn-icon"><i class="fas fa-ellipsis-v"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="find-friends">
+                <h2>Find New Friends</h2>
+                <div class="suggestions-grid">
+                    <div class="suggestion-card">
+                        <img src="https://placedog.net/150/150?random=5" alt="Buddy">
+                        <h3>Buddy</h3>
+                        <p>German Shepherd</p>
+                        <p class="mutual">4 mutual friends</p>
+                        <button class="btn btn-primary btn-small">Add Friend</button>
+                    </div>
+                    
+                    <div class="suggestion-card">
+                        <img src="https://placekitten.com/150/150?random=3" alt="Milo">
+                        <h3>Milo</h3>
+                        <p>Persian Cat</p>
+                        <p class="mutual">2 mutual friends</p>
+                        <button class="btn btn-primary btn-small">Add Friend</button>
+                    </div>
+                    
+                    <div class="suggestion-card">
+                        <img src="https://placedog.net/150/150?random=6" alt="Daisy">
+                        <h3>Daisy</h3>
+                        <p>Poodle</p>
+                        <p class="mutual">5 mutual friends</p>
+                        <button class="btn btn-primary btn-small">Add Friend</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

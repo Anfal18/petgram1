@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetGram Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-paw"></i>
+                    <span>PetChat</span>
+                </div>
+                <button class="new-chat-btn">
+                    <i class="fas fa-plus"></i> New Chat
+                </button>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Search pets...">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="chat-list">
+                <div class="chat-item active">
+                    <img src="https://placedog.net/50/50?random=1" alt="Max">
+                    <div class="chat-info">
+                        <span class="chat-name">Max</span>
+                        <span class="last-message">Woof woof! (Hey there!)</span>
+                    </div>
+                    <span class="time">10:00 AM</span>
+                </div>
+                
+                <div class="chat-item">
+                    <img src="https://placekitten.com/50/50?random=1" alt="Luna">
+                    <div class="chat-info">
+                        <span class="chat-name">Luna</span>
+                        <span class="last-message">Meow... (Where's my food?)</span>
+                    </div>
+                    <span class="time">9:30 PM</span>
+                    <span class="badge">3</span>
+                </div>
+                
+                <div class="chat-item">
+                    <img src="https://placedog.net/50/50?random=2" alt="Rocky">
+                    <div class="chat-info">
+                        <span class="chat-name">Rocky</span>
+                        <span class="last-message">Grrr woof! (I guarded the house!)</span>
+                    </div>
+                    <span class="time">5:45 PM</span>
+                </div>
+                
+                <div class="chat-item">
+                    <img src="https://placekitten.com/50/50?random=2" alt="Oliver">
+                    <div class="chat-info">
+                        <span class="chat-name">Oliver</span>
+                        <span class="last-message">Hiss! (The red dot is back!)</span>
+                    </div>
+                    <span class="time">3:15 PM</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <a href="profile.html" class="user-profile">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User">
+                    <span>Pet Parent</span>
+                </a>
+                <a href="friends.html" class="friends-btn">
+                    <i class="fas fa-users"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Main Chat Area -->
+        <div class="chat-area">
+            <div class="chat-header">
+                <div class="chat-partner">
+                    <img src="https://placedog.net/40/40?random=1" alt="Max the Dog">
+                    <div class="partner-info">
+                        <span class="name">Max the Golden Retriever</span>
+                        <span class="status">Online</span>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button><i class="fas fa-phone"></i></button>
+                    <button><i class="fas fa-video"></i></button>
+                    <button><i class="fas fa-ellipsis-v"></i></button>
+                </div>
+            </div>
+            
+            <div class="messages-container">
+                <div class="message-date">
+                    <span>Today</span>
+                </div>
+                
+                <div class="message received">
+                    <img src="https://placedog.net/40/40?random=1" alt="Max">
+                    <div class="message-content">
+                        <span class="sender">Max</span>
+                        <p>Woof woof! (Hey there!)</p>
+                        <span class="time">10:00 AM</span>
+                    </div>
+                </div>
+                
+                <div class="message sent">
+                    <div class="message-content">
+                        <span class="sender">You</span>
+                        <p>Good boy! Did you eat your breakfast?</p>
+                        <span class="time">10:02 AM</span>
+                    </div>
+                </div>
+                
+                <div class="message received">
+                    <img src="https://placedog.net/40/40?random=1" alt="Max">
+                    <div class="message-content">
+                        <span class="sender">Max</span>
+                        <p>Bark bark! (Yes! And I might have eaten some of the cat's food too...)</p>
+                        <span class="time">10:03 AM</span>
+                    </div>
+                </div>
+                
+                <div class="message received">
+                    <img src="https://placedog.net/40/40?random=1" alt="Max">
+                    <div class="message-content">
+                        <span class="sender">Max</span>
+                        <p><i class="fas fa-bone"></i> <i class="fas fa-bone"></i> <i class="fas fa-bone"></i> (I'm sending you bones!)</p>
+                        <span class="time">10:04 AM</span>
+                    </div>
+                </div>
+                
+                <div class="message sent">
+                    <div class="message-content">
+                        <span class="sender">You</span>
+                        <p>Oh Max... you're such a goofball! <i class="fas fa-heart"></i></p>
+                        <span class="time">10:05 AM</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="message-input">
+                <button class="emoji-btn"><i class="fas fa-smile"></i></button>
+                <button class="attachment-btn"><i class="fas fa-paperclip"></i></button>
+                <input type="text" placeholder="Type a message...">
+                <button class="send-btn"><i class="fas fa-paw"></i></button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

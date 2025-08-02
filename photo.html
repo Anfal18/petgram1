@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetChat - Photo Sharing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --dark-color: #292f36;
+            --light-color: #f7fff7;
+            --accent-color: #ffd166;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 20px 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+        
+        /* Main Content */
+        .photo-sharing-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--dark-color);
+        }
+        
+        /* Upload Section */
+        .upload-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 40px 20px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background: rgba(255,107,107,0.05);
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .upload-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        
+        .upload-btn:hover {
+            background-color: #ff5252;
+            transform: translateY(-2px);
+        }
+        
+        /* Gallery Section */
+        .gallery-section h2 {
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .photo-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .photo-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .photo-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .photo-info {
+            padding: 15px;
+        }
+        
+        .pet-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .photo-date {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .photo-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            color: #777;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .action-btn:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 15px;
+            }
+            
+            .nav-links a {
+                margin: 0 10px;
+            }
+            
+            .photo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <span>PetChat</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="#"><i class="fas fa-user"></i> My Profile</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="photo-sharing-container">
+        <h1 class="page-title"><i class="fas fa-camera"></i> Pet Photo Sharing</h1>
+        
+        <section class="upload-section">
+            <h2>Share Your Pet's Cutest Moments</h2>
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                <p>Drag & drop photos here or click to browse</p>
+                <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                    Select Photos
+                </button>
+            </div>
+            <div class="upload-progress" style="display: none;">
+                <progress value="0" max="100"></progress>
+                <p>Uploading...</p>
+            </div>
+        </section>
+        
+        <section class="gallery-section">
+            <h2><i class="fas fa-images"></i> Recent Photos from Friends</h2>
+            <div class="photo-grid">
+                <!-- Photo 1 -->
+                <div class="photo-card">
+                    <img src="https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Golden Retriever" class="photo-img">
+                    <div class="photo-info">
+                        <div class="pet-name">Buddy the Golden</div>
+                        <div class="photo-date">Posted 2 hours ago</div>
+                        <div class="photo-actions">
+                            <button class="action-btn"><i class="far fa-heart"></i> 24</button>
+                            <button class="action-btn"><i class="far fa-comment"></i> 5</button>
+                            <button class="action-btn"><i class="fas fa-share"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Photo 2 -->
+                <div class="photo-card">
+                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Cat" class="photo-img">
+                    <div class="photo-info">
+                        <div class="pet-name">Whiskers</div>
+                        <div class="photo-date">Posted yesterday</div>
+                        <div class="photo-actions">
+                            <button class="action-btn"><i class="far fa-heart"></i> 42</button>
+                            <button class="action-btn"><i class="far fa-comment"></i> 8</button>
+                            <button class="action-btn"><i class="fas fa-share"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Photo 3 -->
+                <div class="photo-card">
+                    <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-1.2.1&auto=format&fit=crop&w=612&q=80" alt="Dog in park" class="photo-img">
+                    <div class="photo-info">
+                        <div class="pet-name">Max</div>
+                        <div class="photo-date">Posted 2 days ago</div>
+                        <div class="photo-actions">
+                            <button class="action-btn"><i class="far fa-heart"></i> 36</button>
+                            <button class="action-btn"><i class="far fa-comment"></i> 3</button>
+                            <button class="action-btn"><i class="fas fa-share"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Photo 4 -->
+                <div class="photo-card">
+                    <img src="https://images.unsplash.com/photo-1561037404-61cd46aa615b?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Dog portrait" class="photo-img">
+                    <div class="photo-info">
+                        <div class="pet-name">Rocky</div>
+                        <div class="photo-date">Posted 3 days ago</div>
+                        <div class="photo-actions">
+                            <button class="action-btn"><i class="far fa-heart"></i> 58</button>
+                            <button class="action-btn"><i class="far fa-comment"></i> 12</button>
+                            <button class="action-btn"><i class="fas fa-share"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 PetChat. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Basic functionality for the photo sharing page
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            
+            // Handle drag and drop
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = var(--primary-color);
+                uploadArea.style.backgroundColor = 'rgba(255,107,107,0.1)';
+            });
+            
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.style.borderColor = '#ccc';
+                uploadArea.style.backgroundColor = 'transparent';
+            });
+            
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = '#ccc';
+                uploadArea.style.backgroundColor = 'transparent';
+                
+                if (e.dataTransfer.files.length) {
+                    fileInput.files = e.dataTransfer.files;
+                    handleFileUpload(fileInput.files[0]);
+                }
+            });
+            
+            // Handle file selection
+            fileInput.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    handleFileUpload(this.files[0]);
+                }
+            });
+            
+            // Like button functionality
+            document.querySelectorAll('.action-btn .fa-heart').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    this.classList.toggle('far');
+                    this.classList.toggle('fas');
+                    this.style.color = this.classList.contains('fas') ? 'red' : '';
+                });
+            });
+        });
+        
+        function handleFileUpload(file) {
+            // In a real app, you would upload the file to a server
+            console.log('File selected:', file.name);
+            
+            // Show upload progress (simulated)
+            const progressSection = document.querySelector('.upload-progress');
+            const progressBar = progressSection.querySelector('progress');
+            
+            document.querySelector('.upload-area p').textContent = `Selected: ${file.name}`;
+            progressSection.style.display = 'block';
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                progressBar.value = progress;
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        progressSection.style.display = 'none';
+                        alert('Photo uploaded successfully!');
+                        // In a real app, you would add the new photo to the gallery
+                    }, 500);
+                }
+            }, 200);
+        }
+    </script>
+</body>
+</html>

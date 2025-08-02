@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetChat - Select Your Pet</title>
+    <link rel="stylesheet" href="chatstyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="bg-light-gray flex items-center justify-center min-h-screen p-4">
+    <div class="profile-container">
+        <h1 class="text-3xl font-bold text-primary-color mb-6 text-center">Welcome to PetChat!</h1>
+        <p class="text-dark-gray mb-6 text-center">You're logged in anonymously. Create a pet profile or select one to start chatting!</p>
+
+        <div id="petList" class="mb-6">
+            <h2 class="text-xl font-bold text-dark-gray mb-4">Your Pets:</h2>
+            <div id="loadingPets" class="text-center p-4 text-medium-gray">
+                <i class="fas fa-spinner fa-spin mr-2"></i> Loading your pets...
+            </div>
+            <div id="noPetsMessage" class="hidden text-center p-4 text-medium-gray">
+                You don't have any pets yet. Create one below!
+            </div>
+            <!-- Pet profiles will be listed here by JavaScript -->
+        </div>
+
+        <div class="create-pet-section border-t border-medium-gray pt-6 mt-6">
+            <h2 class="text-xl font-bold text-dark-gray mb-4">Create New Pet Profile:</h2>
+            <div class="input-group mb-4">
+                <label for="newPetName" class="block text-left text-dark-gray text-sm font-medium mb-2">New Pet's Name:</label>
+                <input type="text" id="newPetName" placeholder="e.g., Buddy" class="w-full p-3 border border-medium-gray rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-color">
+            </div>
+            <button id="createPetButton" class="w-full bg-secondary-color text-white font-bold py-3 px-4 rounded-lg hover:bg-primary-color transition duration-300 ease-in-out shadow-md">
+                Create Pet Profile
+            </button>
+            <div id="createPetLoading" class="hidden mt-4 text-secondary-color">
+                <i class="fas fa-spinner fa-spin mr-2"></i> Creating...
+            </div>
+            <div id="createPetErrorMessage" class="hidden mt-4 text-red-500"></div>
+        </div>
+
+        <div class="profile-actions mt-6">
+            <button id="logoutButton" class="bg-medium-gray text-dark-gray hover:bg-dark-gray hover:text-white"><i class="fas fa-sign-out-alt mr-2"></i> Logout</button>
+        </div>
+    </div>
+
+    <!-- Custom Message Box for alerts/confirmations -->
+    <div id="messageBoxOverlay" class="message-box-overlay hidden">
+        <div class="message-box">
+            <h3 id="messageBoxTitle"></h3>
+            <p id="messageBoxMessage"></p>
+            <div class="message-box-buttons">
+                <button id="messageBoxConfirmBtn" class="confirm-btn hidden">OK</button>
+                <button id="messageBoxCancelBtn" class="cancel-btn hidden">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="chatscript.js"></script>
+</body>
+</html>
